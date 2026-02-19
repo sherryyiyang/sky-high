@@ -1,0 +1,18 @@
+{
+  "status": "commited",
+  "type": "backend",
+  "scope": "codebase",
+  "localEndpoint": "http://localhost:3000",
+  "backendAuthType": "public",
+  "executionArgs": {
+    "projectName": "sky-high",
+    "projectPath": "/Users/sherry/Projects/sky-high",
+    "testIds": [],
+    "additionalInstruction": "",
+    "envs": {
+      "API_KEY": "sk-user-oKJkiJ328IixeMjlUWt6GLLnKfft3Vy8Rcidj0ZIitRx1Y-Aamd7ujCNOi4jA9j4tqpURbY9zf0bcK2pdY-8SLJA6qyUP_y_VGrciw1pBmy_HLdh0l_9Nyhtr-y7sTBrL_A"
+    }
+  },
+  "serverPort": 64066,
+  "proxy": "http://66c3fc22-c3e5-4276-ae72-0644d3f71032:cLRqowr0pptikj3zu9QsUkgeecdzbaXg@tun.testsprite.com:8080"
+}

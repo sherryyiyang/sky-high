@@ -1,0 +1,27 @@
+[
+  {
+    "id": "TC001",
+    "title": "health endpoint returns service status",
+    "description": "Test the GET /health endpoint to verify it returns 200 with {status: 'ok'} when the service is healthy and 503 with {status: 'unhealthy'} when the service is unhealthy."
+  },
+  {
+    "id": "TC002",
+    "title": "seat map retrieval returns all seats",
+    "description": "Test the GET /seats endpoint to ensure it returns a 200 status with a list of 20 seat objects, each containing id, status ('available' or 'occupied'), and price. Also verify it returns 500 with {error: 'internal server error'} on failure."
+  },
+  {
+    "id": "TC003",
+    "title": "book seat endpoint handles booking scenarios",
+    "description": "Test the POST /seats/:id/book endpoint to verify booking a seat transitions its status from 'available' to 'occupied' and returns the updated seat object. Confirm it returns 409 with {error: 'Seat already occupied'} if the seat is already booked, and 404 with {error: 'Seat not found'} if the seat id does not exist."
+  },
+  {
+    "id": "TC004",
+    "title": "reset endpoint resets all seats",
+    "description": "Test the POST /reset endpoint to verify it resets all seats to 'available' status, returns 200 with {message: 'seats reset'}, and that subsequent GET /seats returns all seats as available and GET /stats returns totalRevenue 0 and availableCount 20. Also verify it returns 500 with {error: 'reset failed'} on failure."
+  },
+  {
+    "id": "TC005",
+    "title": "stats endpoint returns revenue and availability",
+    "description": "Test the GET /stats endpoint to verify it returns 200 with totalRevenue as the sum of prices of occupied seats and availableCount as the count of available seats. Also verify it returns 500 with {error: 'unable to calculate stats'} on failure."
+  }
+]

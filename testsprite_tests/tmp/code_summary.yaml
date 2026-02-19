@@ -1,0 +1,46 @@
+version: "2"
+type: backend
+tech_stack:
+  - Node.js
+  - Express
+  - in-memory (no database)
+features:
+  - name: Flight Seat Reservation API
+    description: Seat map, booking, reset, and stats for a flight seat reservation system
+    files:
+      - server.js
+    endpoints:
+      - method: GET
+        path: /health
+        description: Deployment health check
+        auth_required: false
+        response_schema:
+          "200": { status: string }
+      - method: GET
+        path: /seats
+        description: Return the full seat map (all seats with id, status, price)
+        auth_required: false
+        response_schema:
+          "200": Seat[]
+      - method: POST
+        path: /seats/:id/book
+        description: Book a specific seat by id (e.g. 1A, 2B)
+        auth_required: false
+        response_schema:
+          "200": Seat
+          "404": { error: string }
+          "409": { error: string }
+      - method: POST
+        path: /reset
+        description: Reset all seats to available (test cleanup)
+        auth_required: false
+        response_schema:
+          "200": { message: string }
+      - method: GET
+        path: /stats
+        description: Revenue and availability statistics
+        auth_required: false
+        response_schema:
+          "200": { totalRevenue: number, availableCount: number }
+    depends_on: []
+known_limitations: []
